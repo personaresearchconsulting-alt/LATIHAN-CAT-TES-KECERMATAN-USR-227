@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TES KECERMATAN GAMBAR - PERSONA RESEARCH & CONSULTING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b2340;
+            --gold: #d4a017;
+            --soft-gray: #f8fafc;
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--navy);
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 6px solid var(--navy);
+            text-align: center;
+        }
+        .brand {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .sub-brand {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--navy);
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: var(--navy);
+            outline: none;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background-color: #1a3a5f;
+        }
+        .footer-info {
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        .contact-wa {
+            display: inline-block;
+            margin-top: 10px;
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #errorMessage {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="brand">PERSONA RESEARCH & CONSULTING</div>
+    <div class="sub-brand">Psychological Assessment Tools</div>
+    
+    <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+    
+    <h1>TES KECERMATAN GAMBAR</h1>
+    
+    <div id="loginForm">
+        <div id="errorMessage">Password salah atau akses habis!</div>
+        <input type="password" id="passwordInput" placeholder="Masukkan Password Akses" autocomplete="off">
+        <button class="btn-login" onclick="validateAccess()">MASUK KE TES</button>
+    </div>
+
+    <div class="footer-info">
+        Sistem ini dilindungi hak cipta.<br>
+        Akses berlaku terbatas sesuai ketentuan lisensi.<br>
+        <a href="https://wa.me/6287742515786" class="contact-wa">Admin: 087742515786</a>
+    </div>
+</div>
+
+<script>
+    // Konfigurasi Keamanan
+    const CONFIG = {
+        pass: "ahmadfadel28",
+        expiryDays: 7,
+        maxDevices: 2,
+        targetUrl: "mono_7fix.html", // Pastikan file tes Anda bernama ini
+        storageKey: "persona_auth_kecermatan"
+    };
+
+    // Set Tanggal Kadaluarsa (7 hari dari sekarang saat pertama kali dipasang atau dijalankan)
+    // Untuk penggunaan statis di GitHub, kita set manual tanggal expired: 5 Mei 2026
+    const EXPIRE_DATE = new Date("2026-05-05T23:59:59").getTime();
+
+    function validateAccess() {
+        const input = document.getElementById('passwordInput').value;
+        const errMsg = document.getElementById('errorMessage');
+        const now = new Date().getTime();
+
+        // 1. Cek Expired
+        if (now > EXPIRE_DATE) {
+            errMsg.textContent = "Masa berlaku akses telah habis (Expired).";
+            errMsg.style.display = "block";
+            return;
+        }
+
+        // 2. Cek Password
+        if (input !== CONFIG.pass) {
+            errMsg.textContent = "Password tidak valid!";
+            errMsg.style.display = "block";
+            return;
+        }
+
+        // 3. Cek Device (Simulasi Sederhana via LocalStorage)
+        let devices = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
+        let deviceId = getDeviceId();
+
+        if (!devices.includes(deviceId)) {
+            if (devices.length >= CONFIG.maxDevices) {
+                errMsg.textContent = "Batas maksimal perangkat tercapai!";
+                errMsg.style.display = "block";
+                return;
+            }
+            devices.push(deviceId);
+            localStorage.setItem(CONFIG.storageKey, JSON.stringify(devices));
+        }
+
+        // Jika semua lolos
+        window.location.href = CONFIG.targetUrl;
+    }
+
+    function getDeviceId() {
+        // Membuat ID unik sederhana berdasarkan browser
+        return navigator.userAgent.replace(/\D/g, "").slice(0, 10);
+    }
+</script>
+
+</body>
+</html>
